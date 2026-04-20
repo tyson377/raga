@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachana & Gagan - Cinematic Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Jost', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090605;
+      font-family: var(--font-serif);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 9/16;
+      background: #111;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    }
+    @media (min-aspect-ratio: 9/16) {
+      .app-container { height: 100vh; width: calc(100vh * 9 / 16); }
+    }
+    
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease-in-out, filter 1.5s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      filter: blur(0px);
+      z-index: 10;
+    }
+    
+    .slide.exiting {
+      opacity: 0;
+      filter: blur(8px);
+      z-index: 5;
+    }
+
+    .slide-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0;
+      transform: scale(1.05);
+      transition: transform 6s linear, background 1.5s ease;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide.active .slide-bg {
+      transform: scale(1.15);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 2s ease 0.8s, transform 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s;
+    }
+    .slide.active .slide-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* slide 1: Intro */
+    .slide-1 .slide-bg { background: radial-gradient(circle at center, #2a1f1a, #090605); }
+    .slide-1 h2 { font-weight: 300; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: 0.05em; color: var(--gold); }
+    
+    /* slide 2: Names */
+    .slide-2 .slide-bg { background: linear-gradient(135deg, #1A0A06 0%, #240E0A 100%); }
+    .slide-2 h1 { font-size: clamp(3.2rem, 10vw, 4.5rem); font-weight: 300; line-height: 1.1; letter-spacing: 0.02em; }
+    .slide-2 .amp { color: var(--gold); font-style: italic; font-size: 0.8em; }
+
+    /* slide 3: Invitation */
+    .slide-3 .slide-bg {
+      background-image: url('assets/images/cover_front.jpeg'); /* Using invitation cover */
+      filter: brightness(0.5);
+    }
+    .slide-3.active .slide-bg { transform: scale(1.2); }
+    .slide-3 h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); font-weight: 300; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+
+    /* slide 4: Events */
+    .slide-4 .slide-bg { background: #111; }
+    .event-text {
+      position: absolute;
+      font-size: clamp(2.8rem, 9vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 1.2s ease, transform 3.5s linear;
+      transform: scale(0.95);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+      font-style: italic;
+    }
+    .event-text.show { opacity: 1; transform: scale(1.05); }
+    .event-text.hide { opacity: 0; transform: scale(1.1); filter: blur(5px); }
+    
+    /* slide 5: Date venue */
+    .slide-5 .slide-bg { background: linear-gradient(to bottom, #151110, #221510); }
+    .slide-5 h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); font-weight: 400; margin-bottom: 1rem; color: var(--gold); }
+    .slide-5 p { font-family: var(--font-sans); font-size: clamp(0.9rem, 3vw, 1.2rem); letter-spacing: 0.25em; text-transform: uppercase; color: #eedbd5; }
+
+    /* slide 6: Ending */
+    .slide-6 .slide-bg { background: radial-gradient(circle, #211512, #090605); }
+    .slide-6 h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); font-style: italic; font-weight: 300; line-height: 1.5; color: #fdf0eb; }
+
+    /* Overlay for starting */
+    .play-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: 100;
+      display: flex; justify-content: center; align-items: center; flex-direction: column;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      transition: opacity 1.2s ease;
+    }
+    .play-logo {
+      font-family: var(--font-serif);
+      font-size: 2.5rem; color: var(--gold);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .play-btn {
+      padding: 1rem 3rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .play-btn::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--gold); z-index: -1;
+      transform: scaleX(0); transform-origin: right; transition: transform 0.4s ease;
+    }
+    .play-btn:hover { color: #000; box-shadow: 0 0 30px rgba(201,168,76,0.5); }
+    .play-btn:hover::before { transform: scaleX(1); transform-origin: left; }
+    
+    /* Progress bar */
+    .progress-bar-container {
+      position: absolute; top: 15px; left: 15px; right: 15px;
+      height: 2px; display: flex; gap: 4px; z-index: 50;
+      opacity: 0; transition: opacity 1.5s;
+    }
+    .progress-segment {
+      flex: 1; background: rgba(255,255,255,0.25);
+      border-radius: 2px; overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%; height: 100%; background: #fff;
+    }
+
+    /* Cinematic particles */
+    .particles {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="app-container" id="reel">
+    <!-- Cinematic music, ensuring the path matches previous audio uses -->
+    <audio id="bgMusic" src="assets/audio/bg_audio.mpeg" preload="auto"></audio>
+
+    <div class="progress-bar-container" id="progressBar">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Slide 1: Intro -->
+    <div class="slide slide-1" id="slide-0">
+      <div class="slide-bg"></div>
+      <canvas class="particles"></canvas>
+      <div class="slide-content">
+        <h2>A New Chapter Begins</h2>
+      </div>
+    </div>
+
+    <!-- Slide 2: Names -->
+    <div class="slide slide-2" id="slide-1">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <h1>Rachana <br/><span class="amp">&amp;</span><br/> Gagan</h1>
+      </div>
+    </div>
+
+    <!-- Slide 3: Invitation -->
+    <div class="slide slide-3" id="slide-2">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <h2>Our Invitation</h2>
+      </div>
+    </div>
+
+    <!-- Slide 4: Events -->
+    <div class="slide slide-4" id="slide-3">
+      <div class="slide-bg" id="eventsBg"></div>
+      <!-- Internal sequences -->
+      <div class="event-text" id="ev1" style="color: #A3D1A3;">Mehendi</div>
+      <div class="event-text" id="ev2" style="color: #F8D977;">Haldi</div>
+      <div class="event-text" id="ev3" style="color: #C9A84C;">Wedding</div>
+    </div>
+
+    <!-- Slide 5: Date venue -->
+    <div class="slide slide-5" id="slide-4">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <h2>April 29</h2>
+        <p>Vasavi Convention Center</p>
+      </div>
+    </div>
+
+    <!-- Slide 6: Ending -->
+    <div class="slide slide-6" id="slide-5">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <h2>"Join us to celebrate<br/>love &amp; togetherness" ❤️</h2>
+      </div>
+    </div>
+
+    <!-- Play Overlay -->
+    <div class="play-overlay" id="playOverlay">
+      <div class="play-logo">R &amp; G</div>
+      <button class="play-btn" id="startBtn">View Reel</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const startBtn = document.getElementById('startBtn');
+    const playOverlay = document.getElementById('playOverlay');
+    const music = document.getElementById('bgMusic');
+    const progressBar = document.getElementById('progressBar');
+    
+    // Segment Durations
+    const segments = [
+      { id: 0, duration: 4500 }, // Intro
+      { id: 1, duration: 4500 }, // Names
+      { id: 2, duration: 5000 }, // Invitation
+      { id: 3, duration: 8000 }, // Events (Mehendi -> Haldi -> Wedding)
+      { id: 4, duration: 4500 }, // Date/Venue
+      { id: 5, duration: 5500 }  // Ending
+    ];
+
+    let currentSlide = 0;
+    let fills = [];
+    let isPlaying = false;
+
+    // Set up progress segments
+    segments.forEach(() => {
+      const seg = document.createElement('div');
+      seg.className = 'progress-segment';
+      const fill = document.createElement('div');
+      fill.className = 'progress-fill';
+      seg.appendChild(fill);
+      progressBar.appendChild(seg);
+      fills.push(fill);
+    });
+
+    // Particle effect logic (dust/sparkles)
+    const canvas = document.querySelector('.particles');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth > 420 ? 420 : window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particlesArray = [];
+    for(let i = 0; i < 40; i++){
+      particlesArray.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.5 + 0.5,
+        speedY: (Math.random() * 0.4) - 0.8,
+        opacity: Math.random() * 0.5 + 0.1
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        ctx.fillStyle = `rgba(255, 230, 200, ${p.opacity})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.y += p.speedY;
+        if(p.y < 0) p.y = canvas.height;
+      });
+      if(isPlaying) requestAnimationFrame(animateParticles);
+    }
+
+    // Play action
+    startBtn.addEventListener('click', () => {
+      playOverlay.style.opacity = '0';
+      setTimeout(() => playOverlay.style.display = 'none', 1200);
+      
+      music.volume = 0.5;
+      music.play().catch(e => console.log('Audio blocked', e));
+      
+      progressBar.style.opacity = '1';
+      isPlaying = true;
+      animateParticles();
+      playSlide(0);
+    });
+
+    function playSlide(index) {
+      if (index >= segments.length) {
+        // Reel finished: show ending state overlay or restart option
+        playOverlay.style.display = 'flex';
+        playOverlay.style.opacity = '1';
+        document.querySelector('.play-logo').innerText = "Thank You";
+        startBtn.innerText = "Replay";
+        
+        // reset state
+        currentSlide = 0;
+        fills.forEach(f => f.style.width = '0%');
+        slides.forEach(s => {
+          s.classList.remove('active', 'exiting');
+        });
+        isPlaying = false;
+        return;
+      }
+      
+      currentSlide = index;
+      
+      // Update Slide CSS classes
+      slides.forEach((s, idx) => {
+        if (idx === index) {
+          s.classList.remove('exiting');
+          s.classList.add('active');
+        } else if (idx === index - 1) {
+          s.classList.remove('active');
+          s.classList.add('exiting');
+        }
+      });
+
+      // Special Sequence for Event Slide
+      if (index === 3) {
+        handleEventsSlide();
+      }
+
+      // Progress animation
+      const fill = fills[index];
+      let start = null;
+      const duration = segments[index].duration;
+      
+      function step(timestamp) {
+        if (!isPlaying && index !== 0) return; // allows stopping if needed
+        if (!start) start = timestamp;
+        const progress = timestamp - start;
+        const percent = Math.min((progress / duration) * 100, 100);
+        fill.style.width = percent + '%';
+        
+        if (progress < duration) {
+          requestAnimationFrame(step);
+        } else {
+          playSlide(index + 1);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function handleEventsSlide() {
+      const ev1 = document.getElementById('ev1');
+      const ev2 = document.getElementById('ev2');
+      const ev3 = document.getElementById('ev3');
+      const eventsBg = document.getElementById('eventsBg');
+      
+      eventsBg.style.background = 'radial-gradient(circle, #1a221a, #0b110b)';
+      
+      // Sequence: Mehendi (0s - 2.5s) -> Haldi (2.5s - 5s) -> Wedding (5s - 8s)
+      setTimeout(() => ev1.classList.add('show'), 600);
+
+      setTimeout(() => {
+        ev1.classList.replace('show', 'hide');
+        eventsBg.style.background = 'radial-gradient(circle, #2e2615, #120e06)';
+        ev2.classList.add('show');
+      }, 3000);
+
+      setTimeout(() => {
+        ev2.classList.replace('show', 'hide');
+        eventsBg.style.background = 'radial-gradient(circle, #2a1b14, #0f0806)';
+        ev3.classList.add('show');
+      }, 5500);
+
+      // Clean up classes after slide is done to ensure it works on replay
+      setTimeout(() => {
+        ev1.classList.remove('show', 'hide');
+        ev2.classList.remove('show', 'hide');
+        ev3.classList.remove('show', 'hide');
+      }, segments[3].duration + 1000);
+    }
+  </script>
+</body>
+</html>

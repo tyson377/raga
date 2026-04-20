@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gagan & Rachna – Wedding Celebration</title>
+  <meta name="description"
+    content="Join us in celebrating the wedding of Gagan and Rachna on April 29, 2026. You're invited to celebrate with us!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== CINEMATIC INTRO ===== -->
+  <div id="cinematicIntro" class="intro-overlay">
+    <div class="intro-bg-glow"></div>
+    <div class="intro-content">
+      <div id="introLine1" class="intro-line">A Beautiful Beginning...</div>
+      <div id="introLine2" class="intro-line">Two Hearts. One Journey.</div>
+      <button id="enterBtn" class="enter-btn">Enter Celebration</button>
+    </div>
+    <button id="skipIntro" class="skip-btn">Skip Intro</button>
+    <div class="intro-sparkles" id="introSparkles"></div>
+  </div>
+
+  <div id="mainContent" class="main-content-wrap is-blurred">
+    <div id="scrollProgress"></div>
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">G &amp; R</a>
+        <ul class="nav-links">
+          <li><a href="#countdown">Countdown</a></li>
+          <li><a href="#timeline">Schedule</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#info">Info</a></li>
+        </ul>
+        <div class="nav-controls">
+          <div class="nav-mini-status" id="navMiniStatus"></div>
+          <button id="musicToggle" class="ctrl-btn" title="Toggle Music" aria-label="Toggle music">
+            <div class="music-bars"><span></span><span></span><span></span></div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </button>
+          <button id="themeToggle" class="ctrl-btn" title="Toggle Night Mode" aria-label="Toggle night mode">
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="nav-mobile" id="navMobile">
+        <a href="#countdown" class="mob-link">Countdown</a>
+        <a href="#timeline" class="mob-link">Schedule</a>
+        <a href="#venue" class="mob-link">Venue</a>
+        <a href="#gallery" class="mob-link">Gallery</a>
+        <a href="#info" class="mob-link">Info</a>
+      </div>
+    </nav>
+
+    <!-- ===== DAY NAV ===== -->
+    <nav id="dayNav" class="day-nav" aria-label="Day navigation">
+      <div class="day-nav-inner">
+        <a href="#day-1" class="day-nav-link" data-day="1">Day&nbsp;1 <span>Apr 23</span></a>
+        <a href="#day-2" class="day-nav-link" data-day="2">Day&nbsp;2 <span>Apr 25</span></a>
+        <a href="#day-3" class="day-nav-link" data-day="3">Day&nbsp;3 <span>Apr 28</span></a>
+        <a href="#day-4" class="day-nav-link" data-day="4">Day&nbsp;4 <span>Apr 29</span></a>
+      </div>
+    </nav>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="assets/audio/bg_audio.mpeg" loop preload="none"></audio>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-floral hero-floral--tl"></div>
+      <div class="hero-floral hero-floral--br"></div>
+      <div class="hero-content reveal-hero">
+        <p class="hero-tagline">You're Invited to Celebrate With Us</p>
+        <h1 class="hero-names">Gagan <span class="hero-amp">&amp;</span> Rachna</h1>
+        <div class="hero-divider">
+          <span class="divider-line"></span>
+          <svg class="divider-flower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32">
+            <circle cx="20" cy="20" r="5" fill="currentColor" opacity=".8" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(0 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(45 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(90 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(135 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(180 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(225 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(270 20 20)" />
+            <ellipse cx="20" cy="8" rx="4" ry="7" fill="currentColor" opacity=".55" transform="rotate(315 20 20)" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+        <p class="hero-date">April 29, 2026 &nbsp;·&nbsp; 10:00 AM</p>
+        <p class="hero-venue-hint">Vasavi Convention Center</p>
+        <a href="#countdown" class="hero-cta">Explore the Celebration</a>
+      </div>
+      <div class="hero-scroll-arrow">↓</div>
+    </section>
+
+    <!-- ===== CINEMATIC SCROLL INVITATION ===== -->
+    <div class="section-divider reveal"></div>
+    <div class="section-label" style="text-align: center; margin-top: 4rem;">A Special Request</div>
+    <h2 class="section-title" style="text-align: center;">Scroll To Experience</h2>
+    
+    <section id="invitationTrack" class="cinematic-track">
+      <div class="cinematic-viewport">
+        <!-- Background Ambient Blur purely for depth -->
+        <div class="cinematic-ambient"></div>
+        
+        <div class="cinematic-scene">
+          
+          <!-- Page 4 -->
+          <div class="cine-page cine-p4" id="cinePage4">
+            <img src="assets/images/page_4.jpeg" alt="Final Page" />
+          </div>
+          
+          <!-- Page 3 -->
+          <div class="cine-page cine-p3" id="cinePage3">
+            <img src="assets/images/page_3.jpeg" alt="Additional Details Page" />
+          </div>
+          
+          <!-- Page 2 -->
+          <div class="cine-page cine-p2" id="cinePage2">
+            <img src="assets/images/page_2.jpeg" alt="Event Details Page" />
+          </div>
+          
+          <!-- Page 1 -->
+          <div class="cine-page cine-p1" id="cinePage1">
+            <img src="assets/images/page_1.jpeg" alt="Main Invitation Page" />
+          </div>
+
+          <!-- Cover Book (Front & Back) -->
+          <div class="cine-book" id="cineBook">
+            <div class="cine-cover">
+              <div class="cine-face cine-front">
+                <img src="assets/images/cover_front.jpeg" alt="Invitation Cover" />
+              </div>
+              <div class="cine-face cine-back">
+                <img src="assets/images/cover_back.jpeg" alt="Inside Cover" />
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="cine-controls">
+          <button class="cine-nav-btn" id="cinePrev" aria-label="Previous">&larr; Prev</button>
+          <button class="cine-nav-btn" id="cineNext" aria-label="Next">Next &rarr;</button>
+        </div>
+        
+      </div>
+    </section>
+    
+    <div style="display: flex; justify-content: center; padding: 4rem 2rem;">
+      <a href="assets/docs/wedding_invitation.pdf" download="Gagan_Rachna_Wedding_Invitation.pdf" class="primary-btn" style="padding: 0.85rem 2.4rem; border: 1px solid var(--gold); border-radius: 2px; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer;">Download Standard PDF</a>
+    </div>
+
+    <!-- ===== COUNTDOWN ===== -->
+    <section id="countdown" class="section countdown-section">
+      <div class="section-label">The Big Day</div>
+      <h2 class="section-title">Counting Down With Joy</h2>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="count-item">
+          <div class="count-num" id="cdDays">00</div>
+          <div class="count-label">Days</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-item">
+          <div class="count-num" id="cdHours">00</div>
+          <div class="count-label">Hours</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-item">
+          <div class="count-num" id="cdMins">00</div>
+          <div class="count-label">Minutes</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-item">
+          <div class="count-num" id="cdSecs">00</div>
+          <div class="count-label">Seconds</div>
+        </div>
+      </div>
+      <p class="countdown-msg" id="countdownMsg"></p>
+    </section>
+
+    <!-- ===== TIMELINE ===== -->
+    <div class="section-divider reveal"></div>
+    <section id="timeline" class="section timeline-section">
+      <div class="section-label">Celebration Schedule</div>
+      <h2 class="section-title">The Wedding Week</h2>
+      <div class="timeline-container">
+
+        <!-- Day 1 -->
+        <div class="timeline-day" data-day="1" id="day-1">
+          <button class="day-header" aria-expanded="true">
+            <div class="day-badge"><span class="day-num">01</span></div>
+            <div class="day-info">
+              <span class="day-title">April 23</span>
+              <span class="day-subtitle">Day 1 &nbsp;·&nbsp; Home</span>
+            </div>
+            <span class="day-chevron">&#8964;</span>
+          </button>
+          <div class="day-events open">
+            <div class="event-card" style="--accent:#F5C842">
+              <div class="event-icon">🌸</div>
+              <div class="event-details">
+                <span class="event-name">Colour Water</span>
+                <span class="event-time">6:00 AM</span>
+              </div>
+              <div class="event-tag" style="--tag:#F5C842">Yellow</div>
+            </div>
+            <div class="event-card" style="--accent:#D4A574">
+              <div class="event-icon">🌼</div>
+              <div class="event-details">
+                <span class="event-name">Haldi</span>
+                <span class="event-time">11:00 AM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#E8E8E8">
+              <div class="event-icon">🕯️</div>
+              <div class="event-details">
+                <span class="event-name">Deepala Pellikuthuru</span>
+                <span class="event-time">6:00 PM</span>
+              </div>
+              <div class="event-tag" style="--tag:#C0C0C0">White</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="timeline-day" data-day="2" id="day-2">
+          <button class="day-header" aria-expanded="false">
+            <div class="day-badge"><span class="day-num">02</span></div>
+            <div class="day-info">
+              <span class="day-title">April 25</span>
+              <span class="day-subtitle">Day 2 &nbsp;·&nbsp; Home</span>
+            </div>
+            <span class="day-chevron">&#8964;</span>
+          </button>
+          <div class="day-events">
+            <div class="event-card" style="--accent:#7CB87C">
+              <div class="event-icon">🌿</div>
+              <div class="event-details">
+                <span class="event-name">Mehendi</span>
+                <span class="event-time">11:00 AM</span>
+              </div>
+              <div class="event-tag" style="--tag:#7CB87C">Green</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="timeline-day" data-day="3" id="day-3">
+          <button class="day-header" aria-expanded="false">
+            <div class="day-badge"><span class="day-num">03</span></div>
+            <div class="day-info">
+              <span class="day-title">April 28</span>
+              <span class="day-subtitle">Day 3 &nbsp;·&nbsp; Vasavi Convention Center</span>
+            </div>
+            <span class="day-chevron">&#8964;</span>
+          </button>
+          <div class="day-events">
+            <div class="event-card" style="--accent:#C9A0DC">
+              <div class="event-icon">🌅</div>
+              <div class="event-details">
+                <span class="event-name">Welcome</span>
+                <span class="event-time">7:00 AM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#FF8C69">
+              <div class="event-icon">🪔</div>
+              <div class="event-details">
+                <span class="event-name">Dandiya</span>
+                <span class="event-time">10:00 AM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#B5A0D8">
+              <div class="event-icon">🙏</div>
+              <div class="event-details">
+                <span class="event-name">Vara Pooja</span>
+                <span class="event-time">2:00 PM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#D4A8C8">
+              <div class="event-icon">✨</div>
+              <div class="event-details">
+                <span class="event-name">Reception</span>
+                <span class="event-time">6:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="timeline-day" data-day="4" id="day-4">
+          <button class="day-header" aria-expanded="false">
+            <div class="day-badge"><span class="day-num">04</span></div>
+            <div class="day-info">
+              <span class="day-title">April 29</span>
+              <span class="day-subtitle">Day 4 &nbsp;·&nbsp; Vasavi Convention Center</span>
+            </div>
+            <span class="day-chevron">&#8964;</span>
+          </button>
+          <div class="day-events">
+            <div class="event-card" style="--accent:#FFD700">
+              <div class="event-icon">🌄</div>
+              <div class="event-details">
+                <span class="event-name">Naandi</span>
+                <span class="event-time">5:00 AM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#E91E63">
+              <div class="event-icon">💍</div>
+              <div class="event-details">
+                <span class="event-name">Muhurtham</span>
+                <span class="event-time">10:00 AM</span>
+              </div>
+            </div>
+            <div class="event-card" style="--accent:#A8C8E8">
+              <div class="event-icon">🏠</div>
+              <div class="event-details">
+                <span class="event-name">Home Welcome</span>
+                <span class="event-time">6:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== VENUE ===== -->
+    <div class="section-divider reveal"></div>
+    <section id="venue" class="section venue-section">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Event Venues</h2>
+      <div class="venue-grid">
+        <div class="venue-card">
+          <div class="venue-icon">🏡</div>
+          <h3 class="venue-name">Home</h3>
+          <p class="venue-events">Colour Water · Haldi · Deepala Pellikuthuru · Mehendi</p>
+          <p class="venue-address">Family Residence<br />Hyderabad, Telangana</p>
+          <div class="venue-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124440.2330!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfad36851000!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1713435800000!5m2!1sen!2sin"
+              width="100%" height="200" style="border:0;" allowfullscreen loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Home location map">
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Basavanagudi,Bengaluru,Karnataka"
+            target="_blank" class="venue-btn" rel="noopener noreferrer">Get Directions</a>
+          <p class="venue-address">Family Residence<br />Basavanagudi, Bengaluru</p>
+          <div class="venue-note">🚙 Valet parking available on adjacent street</div>
+        </div>
+        <div class="venue-card featured-venue">
+          <div class="venue-badge">Main Venue</div>
+          <div class="venue-icon">🏛️</div>
+          <h3 class="venue-name">Vasavi Convention Center</h3>
+          <p class="venue-events">Welcome · Dandiya · Vara Pooja · Reception · Naandi · Muhurtham · Home Welcome</p>
+          <p class="venue-address">Vanivilas Rd, Basavanagudi<br />Bengaluru, Karnataka 560004</p>
+          <div class="venue-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.514736343513!2d77.57361127533087!3d12.948492290822607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15ec317ff977%3A0x8c8ae92292729817!2sVasavi%20Convention%20Center!5e0!3m2!1sen!2sin!4v1713435800000!5m2!1sen!2sin"
+              width="100%" height="200" style="border:0;" allowfullscreen loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Vasavi Convention Center map">
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/place/Vasavi+Convention+Center/@12.9484923,77.5713153,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae15ec317ff977:0x8c8ae92292729817!8m2!3d12.9484871!4d77.5761862!16s%2Fg%2F1tj99fr0"
+            target="_blank" class="venue-btn primary-btn" rel="noopener noreferrer">Get Directions</a>
+          <div class="venue-note">🚙 Ample  parking<br/>♿ Wheelchair accessible</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <div class="section-divider reveal"></div>
+    <section id="gallery" class="section gallery-section">
+      <div class="section-label">Memories</div>
+      <h2 class="section-title">Our Gallery</h2>
+      <p class="gallery-hint">Click to preview · Hover for magic ✨</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Gallery items injected by JS -->
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+      <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery preview" />
+      </div>
+      <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+    </div>
+
+    <!-- ===== INFO ===== -->
+    <div class="section-divider reveal"></div>
+    <section id="info" class="section info-section">
+      <div class="section-label">Guest Guide</div>
+      <h2 class="section-title">Important Information</h2>
+      <div class="info-grid">
+
+        <div class="info-card">
+          <div class="info-icon">👗</div>
+          <h3 class="info-card-title">Dress Codes</h3>
+          <ul class="info-list">
+            <li><strong>Colour Water (Apr 23)</strong> – Yellow attire</li>
+            <li><strong>Haldi (Apr 23)</strong> – Casual / traditional</li>
+            <li><strong>Deepala Pellikuthuru</strong> – White / cream</li>
+            <li><strong>Mehendi (Apr 25)</strong> – Green / pastels</li>
+            <li><strong>Reception (Apr 28)</strong> – Formal ethnic / indo-western</li>
+            <li><strong>Muhurtham (Apr 29)</strong> – Traditional ethnic</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📋</div>
+          <h3 class="info-card-title">Guest Instructions</h3>
+          <ul class="info-list">
+            <li>Please arrive 15–20 minutes before each ceremony</li>
+            <li>Photography welcome at all events</li>
+            <li>Vegetarian meals will be served at all events</li>
+            <li>Children are warmly welcome</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <h3 class="info-card-title">Contact Us</h3>
+          <ul class="info-list contact-list">
+            <li>
+              <span class="contact-icon">📱</span>
+              <span>
+                <strong>Gagan's Family</strong><br />
+                +91 98765 43210
+              </span>
+            </li>
+            <li>
+              <span class="contact-icon">📱</span>
+              <span>
+                <strong>Rachna's Family</strong><br />
+                Lakshit(brother)+91 81473 72750
+              </span>
+            </li>
+            <li>
+              <span class="contact-icon">✉️</span>
+              <span>
+                <strong>Email</strong><br />
+                wedding@gagan-rachna.com
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-floral"></div>
+      <div class="footer-inner">
+        <div class="footer-names">Gagan <span class="hero-amp">&amp;</span> Rachna</div>
+        <p class="footer-date">April 29, 2026</p>
+        <p class="footer-msg">Thank you for being a part of our story.<br />Your love and blessings mean the world to
+          us. 🌸</p>
+        <div class="footer-divider"></div>
+        <p class="footer-credit">Made with ❤️ for a day we'll cherish forever</p>
+      </div>
+    </footer>
+
+    <!-- Canvas for confetti / petals -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== LIVE EVENT BANNER ===== -->
+    <div id="liveEventBanner" class="live-banner" role="status" aria-live="polite" aria-atomic="true">
+      <span class="live-pulse"></span>
+      <span class="live-now" id="liveBannerNow"></span>
+      <span class="live-sep">·</span>
+      <span class="live-next" id="liveBannerNext"></span>
+    </div>
+
+  </div> <!-- End mainContent wrap -->
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
